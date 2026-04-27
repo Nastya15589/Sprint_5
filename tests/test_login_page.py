@@ -12,79 +12,79 @@ class TestLoginPage:
 
     def test_registration_new_user_success(self, driver, check_text, check_url, check_web_element_visible):
         driver.get(self.url)
-        driver.find_element(*LP.login_and_registration_button).click()
-        driver.find_element(*LP.no_account_button).click()
+        driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
+        driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
         test_email = Faker().email()
-        driver.find_element(*LP.input_email_field).send_keys(test_email)
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(test_email)
         test_password = Faker().password()
-        driver.find_element(*LP.input_password_field).send_keys(test_password)
-        driver.find_element(*LP.repeat_password_field).send_keys(test_password)
-        driver.find_element(*LP.create_account_button).click()
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(test_password)
+        driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(test_password)
+        driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
         expected_url = 'https://qa-desk.education-services.ru/regiatration'
 
-        check_text(MP.profile_name, "User.")
-        assert check_web_element_visible(MP.profile_name)
+        check_text(MP.PROFILE_NAME, "User.")
+        assert check_web_element_visible(MP.PROFILE_NAME)
         check_url(expected_url)
 
 
 
     def test_invalid_mask_email_show_error_message(self, driver, check_text, check_web_element_visible):
         driver.get(self.url)
-        driver.find_element(*LP.login_and_registration_button).click()
-        driver.find_element(*LP.no_account_button).click()
-        driver.find_element(*LP.input_email_field).send_keys('test123gmailcom')
+        driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
+        driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys('test123gmailcom')
         test_password = Faker().password()
-        driver.find_element(*LP.input_password_field).send_keys(test_password)
-        driver.find_element(*LP.repeat_password_field).send_keys(test_password)
-        driver.find_element(*LP.create_account_button).click()
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(test_password)
+        driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(test_password)
+        driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(LP.error_message, "Ошибка")
-        check_web_element_visible(LP.error_input_email_field)
-        check_web_element_visible(LP.error_input_password_field)
-        check_web_element_visible(LP.error_input_repeat_password_field)
+        check_text(LP.ERROR_MESSAGE, "Ошибка")
+        check_web_element_visible(LP.ERROR_INPUT_EMAIL_FIELD)
+        check_web_element_visible(LP.ERROR_INPUT_PASSWORD_FIELD)
+        check_web_element_visible(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD)
 
 
     def test_registration_existing_user_show_error_message(self, driver, check_web_element_visible, check_text):
         driver.get(self.url)
-        driver.find_element(*LP.login_and_registration_button).click()
-        driver.find_element(*LP.no_account_button).click()
-        driver.find_element(*LP.input_email_field).send_keys(self.test_email)
-        driver.find_element(*LP.input_password_field).send_keys(self.test_password)
-        driver.find_element(*LP.repeat_password_field).send_keys(self.test_password)
-        driver.find_element(*LP.create_account_button).click()
+        driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
+        driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(self.test_email)
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(self.test_password)
+        driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(self.test_password)
+        driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(LP.error_message, "Ошибка")
-        check_web_element_visible(LP.error_input_email_field)
-        check_web_element_visible(LP.error_input_password_field)
-        check_web_element_visible(LP.error_input_repeat_password_field)
+        check_text(LP.ERROR_MESSAGE, "Ошибка")
+        check_web_element_visible(LP.ERROR_INPUT_EMAIL_FIELD)
+        check_web_element_visible(LP.ERROR_INPUT_PASSWORD_FIELD)
+        check_web_element_visible(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD)
 
 
     def test_login_user_authorization_user(self, driver, check_text, check_web_element_visible, check_url):
         driver.get(self.url)
-        driver.find_element(*LP.login_and_registration_button).click()
-        driver.find_element(*LP.input_email_field).send_keys(self.test_email)
-        driver.find_element(*LP.input_password_field).send_keys(self.test_password)
-        driver.find_element(*LP.create_account_button).click()
+        driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(self.test_email)
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(self.test_password)
+        driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
         expected_url = 'https://qa-desk.education-services.ru/login'
 
-        check_text(MP.profile_name, "User.")
-        check_web_element_visible(MP.avatar_button)
+        check_text(MP.PROFILE_NAME, "User.")
+        check_web_element_visible(MP.AVATAR_BUTTON)
         check_url(expected_url)
 
 
     def test_logout_user_success(self, driver, check_web_element_visible, assert_element_invisible):
         driver.get(self.url)
-        driver.find_element(*LP.login_and_registration_button).click()
-        driver.find_element(*LP.input_email_field).send_keys(self.test_email)
-        driver.find_element(*LP.input_password_field).send_keys(self.test_password)
-        driver.find_element(*LP.create_account_button).click()
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.exit_button)).click()
+        driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(self.test_email)
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(self.test_password)
+        driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.EXIT_BUTTON)).click()
 
-        assert_element_invisible(MP.profile_name)
-        assert_element_invisible(MP.avatar_button)
-        check_web_element_visible(LP.login_and_registration_button)
+        assert_element_invisible(MP.PROFILE_NAME)
+        assert_element_invisible(MP.AVATAR_BUTTON)
+        check_web_element_visible(LP.LOGIN_AND_REGISTRATION_BUTTON)
 
 
 

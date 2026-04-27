@@ -8,6 +8,6 @@ class TestMainPage:
 
     def test_create_announcement_unauthorized_user_show_message(self, driver, check_web_element_visible):
         driver.get(self.url)
-        driver.find_element(*MP.create_announcement_button).click()
+        driver.find_element(*MP.CREATE_ANNOUNCEMENT_BUTTON).click()
 
-        check_web_element_visible(MP.message_unauthorized_user)
+        check_web_element_visible(MP.MESSAGE_UNAUTHORIZED_USER)

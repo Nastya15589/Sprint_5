@@ -3,19 +3,17 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 from locators import  MainPage as MP, LoginPage as LP, CreateAnnouncementPage as CAP, ProfilePage as PP
+import data as d
 
 
 class TestCreateAnnouncementPage:
-    url = 'https://qa-desk.education-services.ru/'
-    test_password = "TestPass123!"
-    test_email = "test.user2030@autotest.com"
 
     def test_create_announcement_authorized_user_success(self, driver, random_price, random_ad_title, random_ad_description, check_url, check_text):
 
-        driver.get(self.url)
+        driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
-        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(self.test_email)
-        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(self.test_password)
+        driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(d.test_email)
+        driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(d.test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
         check_text(MP.PROFILE_NAME, "User.")

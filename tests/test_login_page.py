@@ -8,7 +8,7 @@ import data as d
 
 class TestLoginPage:
 
-    def test_registration_new_user_success(self, driver, check_text, check_url, check_web_element_visible):
+    def test_registration_new_user_success(self, driver):
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
@@ -19,13 +19,15 @@ class TestLoginPage:
         driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(MP.PROFILE_NAME, "User.")
-        assert check_web_element_visible(MP.PROFILE_NAME)
-        check_url(d.expected_url_registration)
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.PROFILE_NAME)).text == "User."
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.PROFILE_NAME))
+
+        WebDriverWait(driver, 10).until(EC.url_to_be(d.expected_url_registration))
+        assert driver.current_url == d.expected_url_registration
 
 
 
-    def test_invalid_mask_email_show_error_message(self, driver, check_text, check_web_element_visible):
+    def test_invalid_mask_email_show_error_message(self, driver):
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
@@ -35,13 +37,13 @@ class TestLoginPage:
         driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(LP.ERROR_MESSAGE, "Ошибка")
-        check_web_element_visible(LP.ERROR_INPUT_EMAIL_FIELD)
-        check_web_element_visible(LP.ERROR_INPUT_PASSWORD_FIELD)
-        check_web_element_visible(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD)
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_MESSAGE)).text == "Ошибка"
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_EMAIL_FIELD))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_PASSWORD_FIELD))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD))
 
 
-    def test_registration_existing_user_show_error_message(self, driver, check_web_element_visible, check_text):
+    def test_registration_existing_user_show_error_message(self, driver):
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*LP.NO_ACCOUNT_BUTTON).click()
@@ -50,25 +52,28 @@ class TestLoginPage:
         driver.find_element(*LP.REPEAT_PASSWORD_FIELD).send_keys(d.test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(LP.ERROR_MESSAGE, "Ошибка")
-        check_web_element_visible(LP.ERROR_INPUT_EMAIL_FIELD)
-        check_web_element_visible(LP.ERROR_INPUT_PASSWORD_FIELD)
-        check_web_element_visible(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD)
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_MESSAGE)).text == "Ошибка"
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_EMAIL_FIELD))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_PASSWORD_FIELD))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.ERROR_INPUT_REPEAT_PASSWORD_FIELD))
 
 
-    def test_login_user_authorization_user(self, driver, check_text, check_web_element_visible, check_url):
+    def test_login_user_authorization_user(self, driver):
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(d.test_email)
         driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(d.test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(MP.PROFILE_NAME, "User.")
-        check_web_element_visible(MP.AVATAR_BUTTON)
-        check_url(d.expected_url_login)
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.PROFILE_NAME)).text == "User."
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.AVATAR_BUTTON))
+
+        WebDriverWait(driver, 10).until(EC.url_to_be(d.expected_url_login))
+        assert driver.current_url == d.expected_url_login
 
 
-    def test_logout_user_success(self, driver, check_web_element_visible, assert_element_invisible):
+
+    def test_logout_user_success(self, driver):
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*LP.INPUT_EMAIL_FIELD).send_keys(d.test_email)
@@ -76,9 +81,9 @@ class TestLoginPage:
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.EXIT_BUTTON)).click()
 
-        assert_element_invisible(MP.PROFILE_NAME)
-        assert_element_invisible(MP.AVATAR_BUTTON)
-        check_web_element_visible(LP.LOGIN_AND_REGISTRATION_BUTTON)
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(MP.PROFILE_NAME))
+        assert WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(MP.AVATAR_BUTTON))
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LP.LOGIN_AND_REGISTRATION_BUTTON))
 
 
 

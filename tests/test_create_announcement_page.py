@@ -8,7 +8,7 @@ import data as d
 
 class TestCreateAnnouncementPage:
 
-    def test_create_announcement_authorized_user_success(self, driver, random_price, random_ad_title, random_ad_description, check_url, check_text):
+    def test_create_announcement_authorized_user_success(self, driver, random_price, random_ad_title, random_ad_description):
 
         driver.get(d.url)
         driver.find_element(*LP.LOGIN_AND_REGISTRATION_BUTTON).click()
@@ -16,7 +16,7 @@ class TestCreateAnnouncementPage:
         driver.find_element(*LP.INPUT_PASSWORD_FIELD).send_keys(d.test_password)
         driver.find_element(*LP.CREATE_ACCOUNT_BUTTON).click()
 
-        check_text(MP.PROFILE_NAME, "User.")
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MP.PROFILE_NAME)).text == "User."
 
         WebDriverWait(driver, 10).until(EC.presence_of_element_located(MP.CREATE_ANNOUNCEMENT_BUTTON)).click()
         ad_title = random_ad_title()

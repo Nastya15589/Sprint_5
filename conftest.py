@@ -1,9 +1,6 @@
 import random
 import pytest
 from selenium import webdriver
-from selenium.common import TimeoutException
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 
 
@@ -17,33 +14,6 @@ def driver():
     yield driver
     driver.quit()
 
-@pytest.fixture
-def check_text(driver):
-    def _check_text(locator, expected_text, timeout=10):
-        element = WebDriverWait(driver, timeout).until(EC.visibility_of_element_located(locator))
-        actual_text = element.text
-        assert actual_text == expected_text
-        return True
-    return _check_text
-
-@pytest.fixture
-def check_web_element_visible(driver):
-    def _check_visible(locator, timeout=10):
-        try:
-            WebDriverWait(driver, timeout).until(EC.visibility_of_element_located(locator))
-            return True
-        except:
-            return False
-    return _check_visible
-
-@pytest.fixture
-def check_url(driver):
-    def _check_url(expected_url, timeout=10):
-        WebDriverWait(driver, timeout).until(EC.url_to_be(expected_url))
-        current_url = driver.current_url
-        assert current_url == expected_url
-        return True
-    return _check_url
 
 @pytest.fixture
 def random_ad_title():
@@ -91,19 +61,6 @@ def random_price():
 
     return _random_price
 
-@pytest.fixture
-def assert_element_invisible(driver):
-
-    def _assert_element_invisible(locator, timeout=10):
-
-        try:
-            WebDriverWait(driver, timeout).until(EC.invisibility_of_element_located(locator))
-            return True
-
-        except TimeoutException:
-            return False
-
-    return _assert_element_invisible
 
 
 
